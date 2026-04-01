@@ -1,0 +1,2353 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" id="html-root">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>מפרשים | Mifrasim – Sailing for Change</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Alef:wght@400;700&family=Assistant:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary:    #0C415C;
+      --secondary:  #84BAD9;
+      --accent:     #F4D430;
+      --warm:       #D9C68F;
+      --bg:         #F8F1DE;
+      --green:      #1A5E52;
+      --neutral:    #B6C6C1;
+      --white:      #FFFFFF;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Alef', 'Arial', sans-serif;
+      background: var(--bg);
+      color: var(--primary);
+      direction: rtl;
+      font-size: 16px;
+      line-height: 1.7;
+    }
+    body.en {
+      direction: ltr;
+      font-family: 'Assistant', 'Arial', sans-serif;
+    }
+
+    /* ===================== NAVIGATION ===================== */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+      height: 68px;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.25);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--white);
+    }
+    .nav-logo svg { width: 44px; height: 44px; }
+    .nav-logo-text {
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--bg);
+      line-height: 1.2;
+    }
+    .nav-logo-sub {
+      font-size: 0.65rem;
+      font-weight: 400;
+      color: var(--secondary);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      display: block;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: var(--neutral);
+      text-decoration: none;
+      font-size: 0.85rem;
+      padding: 6px 10px;
+      border-radius: 4px;
+      transition: color 0.2s, background 0.2s;
+      white-space: nowrap;
+    }
+    .nav-links a:hover { color: var(--white); background: rgba(255,255,255,0.1); }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .lang-toggle {
+      background: transparent;
+      border: 1.5px solid var(--secondary);
+      color: var(--secondary);
+      border-radius: 20px;
+      padding: 5px 16px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 1px;
+      transition: all 0.2s;
+    }
+    .lang-toggle:hover {
+      background: var(--secondary);
+      color: var(--primary);
+    }
+
+    .btn-donate-nav {
+      background: var(--accent);
+      color: var(--primary);
+      border: none;
+      border-radius: 24px;
+      padding: 8px 20px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+    .btn-donate-nav:hover { opacity: 0.85; }
+
+    /* ===================== HERO ===================== */
+    #hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--primary) 0%, #0a2e40 50%, #1a5e52 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      padding-top: 68px;
+    }
+
+    .hero-waves {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 120px;
+      opacity: 0.15;
+    }
+
+    .hero-circle-1 {
+      position: absolute;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      border: 1px solid rgba(132,186,217,0.2);
+      top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+      pointer-events: none;
+    }
+    .hero-circle-2 {
+      position: absolute;
+      width: 900px; height: 900px;
+      border-radius: 50%;
+      border: 1px solid rgba(132,186,217,0.1);
+      top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+      padding: 40px 20px;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(244,212,48,0.15);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      border-radius: 20px;
+      padding: 4px 16px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .hero-title {
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.15;
+      margin-bottom: 16px;
+      letter-spacing: -1px;
+    }
+
+    .hero-title span { color: var(--accent); }
+
+    .hero-subtitle {
+      font-size: 1.15rem;
+      color: var(--secondary);
+      max-width: 580px;
+      margin: 0 auto 36px;
+      line-height: 1.8;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--primary);
+      border: none;
+      border-radius: 30px;
+      padding: 14px 34px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+      display: inline-block;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(244,212,48,0.4);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 2px solid rgba(255,255,255,0.5);
+      border-radius: 30px;
+      padding: 14px 34px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s;
+      display: inline-block;
+    }
+    .btn-outline:hover {
+      border-color: var(--white);
+      background: rgba(255,255,255,0.1);
+    }
+
+    /* ===================== STATS BAR ===================== */
+    #stats {
+      background: var(--white);
+      border-bottom: 3px solid var(--secondary);
+      padding: 32px 40px;
+    }
+    .stats-grid {
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      text-align: center;
+    }
+    .stat-item {}
+    .stat-num {
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .stat-num span { color: var(--accent); }
+    .stat-label {
+      font-size: 0.85rem;
+      color: #666;
+      font-weight: 400;
+    }
+    .stat-divider {
+      width: 1px;
+      background: var(--neutral);
+      margin: 0 auto;
+    }
+
+    /* ===================== SECTION BASE ===================== */
+    section { scroll-margin-top: 68px; }
+
+    .section-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    .section-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--secondary);
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 16px;
+      line-height: 1.25;
+    }
+
+    .section-intro {
+      font-size: 1.05rem;
+      color: #444;
+      max-width: 640px;
+      line-height: 1.8;
+      margin-bottom: 40px;
+    }
+
+    /* ===================== ABOUT ===================== */
+    #about {
+      padding: 80px 0;
+      background: var(--bg);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .about-text {}
+    .about-text .section-intro { margin-bottom: 24px; }
+
+    .about-highlight {
+      background: var(--primary);
+      color: var(--bg);
+      border-radius: 16px;
+      padding: 28px 32px;
+      margin-top: 28px;
+    }
+    .about-highlight p {
+      font-size: 1.1rem;
+      line-height: 1.7;
+      font-weight: 400;
+    }
+    .about-highlight strong { color: var(--accent); }
+
+    .about-visual {
+      position: relative;
+    }
+    .about-img-container {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      border-radius: 24px;
+      aspect-ratio: 4/5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .about-sailboat-svg {
+      width: 70%;
+      opacity: 0.85;
+    }
+
+    .about-float-card {
+      position: absolute;
+      bottom: -20px;
+      right: -20px;
+      background: var(--white);
+      border-radius: 16px;
+      padding: 20px 24px;
+      box-shadow: 0 8px 32px rgba(12,65,92,0.15);
+      max-width: 200px;
+    }
+    body.en .about-float-card { right: auto; left: -20px; }
+    .about-float-card .big-num {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1;
+    }
+    .about-float-card .big-num span { color: var(--accent); }
+    .about-float-card p { font-size: 0.8rem; color: #666; margin-top: 4px; }
+
+    .populations-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 24px;
+    }
+    .pop-tag {
+      background: var(--secondary);
+      color: var(--primary);
+      border-radius: 20px;
+      padding: 5px 14px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    /* ===================== STORY ===================== */
+    #story {
+      padding: 80px 0;
+      background: var(--primary);
+      color: var(--bg);
+    }
+
+    #story .section-title { color: var(--bg); }
+    #story .section-label { color: var(--secondary); }
+    #story .section-intro { color: rgba(248,241,222,0.8); max-width: 700px; }
+
+    .story-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      margin-top: 48px;
+    }
+
+    .story-card {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(132,186,217,0.25);
+      border-radius: 16px;
+      padding: 32px;
+    }
+
+    .story-card .story-icon {
+      width: 48px; height: 48px;
+      background: rgba(244,212,48,0.15);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+    .story-card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+    .story-card p {
+      font-size: 0.95rem;
+      line-height: 1.8;
+      color: rgba(248,241,222,0.85);
+    }
+
+    .story-quote-block {
+      margin-top: 48px;
+      background: rgba(244,212,48,0.1);
+      border-right: 4px solid var(--accent);
+      border-radius: 0 12px 12px 0;
+      padding: 28px 32px;
+    }
+    body.en .story-quote-block {
+      border-right: none;
+      border-left: 4px solid var(--accent);
+      border-radius: 12px 0 0 12px;
+    }
+    .story-quote-block blockquote {
+      font-size: 1.2rem;
+      font-style: italic;
+      color: var(--bg);
+      line-height: 1.7;
+    }
+    .story-quote-block cite {
+      display: block;
+      margin-top: 12px;
+      font-size: 0.85rem;
+      color: var(--secondary);
+      font-style: normal;
+    }
+
+    /* ===================== JOURNEY ===================== */
+    #journey {
+      padding: 80px 0;
+      background: var(--bg);
+    }
+
+    .journey-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+    .journey-header .section-intro { margin: 0 auto 0; }
+
+    .process-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      position: relative;
+    }
+
+    .process-steps::before {
+      content: '';
+      position: absolute;
+      right: 31px;
+      top: 0; bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--secondary), var(--primary));
+    }
+    body.en .process-steps::before {
+      right: auto;
+      left: 31px;
+    }
+
+    .process-step {
+      display: grid;
+      grid-template-columns: 64px 1fr;
+      gap: 28px;
+      align-items: flex-start;
+      padding: 24px 0;
+      position: relative;
+    }
+    body.en .process-step {
+      grid-template-columns: 64px 1fr;
+    }
+
+    .step-num {
+      width: 64px; height: 64px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .step-body {
+      padding-top: 12px;
+    }
+    .step-body h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+    .step-body p {
+      font-size: 0.95rem;
+      color: #555;
+      line-height: 1.7;
+    }
+
+    .programs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 60px;
+    }
+
+    .program-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 28px;
+      border-top: 4px solid var(--secondary);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .program-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(12,65,92,0.1);
+    }
+    .program-card h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+    .program-card p {
+      font-size: 0.9rem;
+      color: #555;
+      line-height: 1.7;
+    }
+    .program-icon {
+      font-size: 2rem;
+      margin-bottom: 14px;
+    }
+
+    /* ===================== PARTICIPANTS ===================== */
+    #participants {
+      padding: 80px 0;
+      background: var(--primary);
+    }
+
+    #participants .section-title { color: var(--bg); }
+    #participants .section-label { color: var(--secondary); }
+    #participants .section-intro { color: rgba(248,241,222,0.8); }
+
+    .participants-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 40px;
+    }
+
+    .participant-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(132,186,217,0.2);
+      border-radius: 16px;
+      padding: 28px;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .participant-card:hover {
+      background: rgba(255,255,255,0.1);
+      border-color: rgba(132,186,217,0.5);
+    }
+
+    .participant-icon {
+      font-size: 2.2rem;
+      margin-bottom: 14px;
+    }
+
+    .participant-card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    .participant-card p {
+      font-size: 0.9rem;
+      color: rgba(248,241,222,0.8);
+      line-height: 1.7;
+    }
+
+    /* ===================== BOATS ===================== */
+    #boats {
+      padding: 80px 0;
+      background: var(--bg);
+    }
+
+    .boats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      margin-top: 40px;
+    }
+
+    .boat-card {
+      background: var(--white);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(12,65,92,0.08);
+    }
+
+    .boat-card-header {
+      background: linear-gradient(135deg, var(--primary), #1a5e52);
+      padding: 40px 32px 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .boat-card-header::after {
+      content: '⛵';
+      position: absolute;
+      right: 24px; bottom: -10px;
+      font-size: 6rem;
+      opacity: 0.1;
+    }
+    body.en .boat-card-header::after { right: auto; left: 24px; }
+
+    .boat-badge {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--primary);
+      border-radius: 12px;
+      padding: 3px 12px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+    }
+
+    .boat-name {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+    .boat-type {
+      font-size: 0.85rem;
+      color: var(--secondary);
+    }
+
+    .boat-body {
+      padding: 28px 32px;
+    }
+    .boat-body p {
+      font-size: 0.95rem;
+      color: #555;
+      line-height: 1.75;
+      margin-bottom: 20px;
+    }
+
+    .boat-specs {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .boat-spec {
+      background: var(--bg);
+      border-radius: 10px;
+      padding: 10px 16px;
+      text-align: center;
+    }
+    .boat-spec .val {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .boat-spec .lbl {
+      font-size: 0.7rem;
+      color: #888;
+    }
+
+    /* ===================== IMPACT ===================== */
+    #impact {
+      padding: 80px 0;
+      background: var(--secondary);
+    }
+
+    #impact .section-title { color: var(--primary); }
+    #impact .section-label { color: var(--primary); opacity: 0.6; }
+    #impact .section-intro { color: var(--primary); opacity: 0.8; }
+
+    .impact-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin: 40px 0;
+    }
+
+    .impact-stat {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 28px 20px;
+      text-align: center;
+      box-shadow: 0 4px 16px rgba(12,65,92,0.1);
+    }
+
+    .impact-stat .pct {
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+    .impact-stat .pct span { color: var(--accent); }
+    .impact-stat p {
+      font-size: 0.85rem;
+      color: #555;
+      line-height: 1.5;
+    }
+
+    .testimonials {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 40px;
+    }
+
+    .testimonial-card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 28px 32px;
+      position: relative;
+    }
+    .testimonial-card::before {
+      content: '"';
+      position: absolute;
+      top: 12px;
+      right: 24px;
+      font-size: 5rem;
+      color: var(--secondary);
+      line-height: 1;
+      font-family: Georgia, serif;
+    }
+    body.en .testimonial-card::before { right: auto; left: 24px; }
+
+    .testimonial-card blockquote {
+      font-size: 0.95rem;
+      line-height: 1.8;
+      color: #444;
+      margin-bottom: 16px;
+      margin-top: 24px;
+    }
+    .testimonial-card cite {
+      font-size: 0.8rem;
+      color: var(--primary);
+      font-weight: 700;
+      font-style: normal;
+    }
+
+    /* ===================== PARTNERS ===================== */
+    #partners {
+      padding: 80px 0;
+      background: var(--bg);
+      text-align: center;
+    }
+
+    #partners .section-intro { margin: 0 auto 48px; }
+
+    .partners-text {
+      font-size: 0.95rem;
+      color: #666;
+      max-width: 600px;
+      margin: 0 auto 40px;
+    }
+
+    .partners-logos {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .partner-logo {
+      background: var(--white);
+      border: 1px solid var(--neutral);
+      border-radius: 10px;
+      padding: 14px 22px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--primary);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .partner-logo:hover {
+      border-color: var(--secondary);
+      box-shadow: 0 4px 16px rgba(12,65,92,0.08);
+    }
+
+    /* ===================== DONATE ===================== */
+    #donate {
+      padding: 80px 0;
+      background: var(--primary);
+      text-align: center;
+    }
+
+    #donate .section-title { color: var(--bg); }
+    #donate .section-label { color: var(--secondary); }
+    #donate .section-intro { color: rgba(248,241,222,0.8); margin: 0 auto 40px; }
+
+    .donate-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin: 40px 0;
+    }
+
+    .donate-card {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(132,186,217,0.25);
+      border-radius: 16px;
+      padding: 32px 24px;
+      transition: background 0.2s;
+    }
+    .donate-card:hover {
+      background: rgba(255,255,255,0.12);
+    }
+    .donate-card .amount {
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .donate-card p {
+      font-size: 0.9rem;
+      color: rgba(248,241,222,0.8);
+      line-height: 1.6;
+    }
+
+    .donate-cta {
+      margin-top: 16px;
+    }
+
+    .donate-info {
+      margin-top: 32px;
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .donate-badge {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(132,186,217,0.2);
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-size: 0.8rem;
+      color: var(--secondary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* ===================== BOARD ===================== */
+    #board {
+      padding: 80px 0;
+      background: var(--bg);
+      text-align: center;
+    }
+
+    .board-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      margin-top: 40px;
+    }
+
+    .board-member {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 28px 20px;
+      text-align: center;
+      box-shadow: 0 2px 12px rgba(12,65,92,0.06);
+    }
+
+    .board-avatar {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--secondary), var(--primary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px;
+      font-size: 1.6rem;
+      color: var(--white);
+    }
+
+    .board-member h3 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+    .board-member p {
+      font-size: 0.75rem;
+      color: #888;
+    }
+
+    /* ===================== NEWSLETTER ===================== */
+    #newsletter {
+      padding: 60px 0;
+      background: var(--secondary);
+      text-align: center;
+    }
+
+    #newsletter h2 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+    #newsletter p {
+      font-size: 0.95rem;
+      color: rgba(12,65,92,0.75);
+      margin-bottom: 24px;
+    }
+
+    .newsletter-form {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .newsletter-form input {
+      flex: 1;
+      min-width: 200px;
+      padding: 12px 20px;
+      border-radius: 24px;
+      border: none;
+      font-size: 0.9rem;
+      outline: none;
+      background: var(--white);
+      color: var(--primary);
+    }
+
+    .newsletter-form button {
+      background: var(--primary);
+      color: var(--bg);
+      border: none;
+      border-radius: 24px;
+      padding: 12px 28px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    .newsletter-form button:hover { opacity: 0.85; }
+
+    /* ===================== FOOTER ===================== */
+    footer {
+      background: #061e2b;
+      color: rgba(248,241,222,0.7);
+      padding: 60px 40px 32px;
+    }
+
+    .footer-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 48px;
+    }
+
+    .footer-brand .nav-logo { margin-bottom: 16px; }
+    .footer-brand p {
+      font-size: 0.85rem;
+      line-height: 1.7;
+      color: rgba(248,241,222,0.6);
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .footer-social a {
+      width: 36px; height: 36px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      color: var(--secondary);
+      font-size: 0.9rem;
+      transition: background 0.2s;
+    }
+    .footer-social a:hover { background: rgba(255,255,255,0.15); }
+
+    .footer-col h4 {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--bg);
+      margin-bottom: 16px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 10px; }
+    .footer-col ul li a {
+      text-decoration: none;
+      color: rgba(248,241,222,0.6);
+      font-size: 0.85rem;
+      transition: color 0.2s;
+    }
+    .footer-col ul li a:hover { color: var(--secondary); }
+
+    .footer-contact-line {
+      font-size: 0.85rem;
+      color: rgba(248,241,222,0.6);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .footer-bottom {
+      max-width: 1100px;
+      margin: 0 auto;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.75rem;
+      color: rgba(248,241,222,0.4);
+    }
+    .footer-bottom a { color: var(--secondary); text-decoration: none; }
+
+    /* ===================== COMPASS SVG ===================== */
+    .compass-logo {
+      flex-shrink: 0;
+    }
+
+    /* ===================== SECTION DIVIDER ===================== */
+    .wave-divider {
+      width: 100%;
+      overflow: hidden;
+      line-height: 0;
+    }
+    .wave-divider svg { display: block; }
+
+    /* ===================== SCROLL ANIMATION ===================== */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===================== MOBILE MENU ===================== */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px; height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+    }
+
+    /* ===================== RESPONSIVE ===================== */
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+
+      .about-grid, .story-grid, .boats-grid, .testimonials { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .impact-stats, .donate-cards { grid-template-columns: repeat(2, 1fr); }
+      .programs-grid, .participants-grid { grid-template-columns: 1fr 1fr; }
+      .board-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+
+      nav { padding: 0 20px; }
+      .section-container { padding: 0 20px; }
+      #stats { padding: 28px 20px; }
+      footer { padding: 48px 20px 28px; }
+    }
+
+    @media (max-width: 600px) {
+      .hero-title { font-size: 2.2rem; }
+      .programs-grid, .participants-grid, .impact-stats, .donate-cards { grid-template-columns: 1fr; }
+      .board-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero-btns { flex-direction: column; align-items: center; }
+    }
+
+    /* ===================== LANGUAGE TEXT VISIBILITY ===================== */
+    .he-text { display: block; }
+    .en-text { display: none; }
+    body.en .he-text { display: none; }
+    body.en .en-text { display: block; }
+
+    /* For inline elements */
+    span.he-text { display: inline; }
+    span.en-text { display: none; }
+    body.en span.he-text { display: none; }
+    body.en span.en-text { display: inline; }
+
+    li.he-text { display: list-item; }
+    li.en-text { display: none; }
+    body.en li.he-text { display: none; }
+    body.en li.en-text { display: list-item; }
+
+  </style>
+</head>
+<body>
+
+<!-- ===================== NAVIGATION ===================== -->
+<nav>
+  <a href="#" class="nav-logo">
+    <!-- Compass Rose Logo -->
+    <svg class="compass-logo" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="22" cy="22" r="20" fill="#0C415C" stroke="#84BAD9" stroke-width="1.5"/>
+      <polygon points="22,4 25,19 22,22 19,19" fill="#84BAD9"/>
+      <polygon points="22,40 19,25 22,22 25,25" fill="#84BAD9" opacity="0.5"/>
+      <polygon points="4,22 19,19 22,22 19,25" fill="#84BAD9" opacity="0.5"/>
+      <polygon points="40,22 25,25 22,22 25,19" fill="#84BAD9"/>
+      <circle cx="22" cy="22" r="4" fill="#F4D430"/>
+    </svg>
+    <div>
+      <div class="nav-logo-text">
+        <span class="he-text">מפרשים</span>
+        <span class="en-text">MIFRASIM</span>
+      </div>
+      <span class="nav-logo-sub">
+        <span class="he-text">שייט לשינוי</span>
+        <span class="en-text">SAILING FOR CHANGE</span>
+      </span>
+    </div>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="#about">
+      <span class="he-text">אודות</span><span class="en-text">About</span>
+    </a></li>
+    <li><a href="#story">
+      <span class="he-text">הסיפור שלנו</span><span class="en-text">Our Story</span>
+    </a></li>
+    <li><a href="#journey">
+      <span class="he-text">מסע הגלישה</span><span class="en-text">The Journey</span>
+    </a></li>
+    <li><a href="#participants">
+      <span class="he-text">המשתתפים</span><span class="en-text">Participants</span>
+    </a></li>
+    <li><a href="#boats">
+      <span class="he-text">הסירות שלנו</span><span class="en-text">Our Boats</span>
+    </a></li>
+    <li><a href="#impact">
+      <span class="he-text">השפעה</span><span class="en-text">Impact</span>
+    </a></li>
+    <li><a href="#partners">
+      <span class="he-text">שותפים</span><span class="en-text">Partners</span>
+    </a></li>
+    <li><a href="#board">
+      <span class="he-text">ועד מנהל</span><span class="en-text">Board</span>
+    </a></li>
+  </ul>
+
+  <div class="nav-right">
+    <button class="lang-toggle" id="langToggle" onclick="toggleLang()">EN</button>
+    <a href="#donate" class="btn-donate-nav">
+      <span class="he-text">תרמו</span><span class="en-text">Donate</span>
+    </a>
+    <button class="hamburger" onclick="toggleMobileMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ===================== HERO ===================== -->
+<section id="hero">
+  <div class="hero-circle-1"></div>
+  <div class="hero-circle-2"></div>
+  <div class="hero-content fade-in">
+    <div class="hero-badge">
+      <span class="he-text">עמותה רשומה מ-2018</span>
+      <span class="en-text">Non-Profit Organization Since 2018</span>
+    </div>
+    <h1 class="hero-title">
+      <span class="he-text">מפרשים –<br><span>שייט לשינוי</span></span>
+      <span class="en-text">Mifrasim –<br><span>Sailing for Change</span></span>
+    </h1>
+    <p class="hero-subtitle">
+      <span class="he-text">
+        נולדנו מאהבה לים ומאמונה בכוחו לרפא וללחולל שינוי. מסע קבוצתי בלב הים שהופך לחוויה מרפאה, מחזקת ומשנה חיים.
+      </span>
+      <span class="en-text">
+        Founded from a deep love of the sea and a belief in its power to heal and transform. A group journey at sea that becomes a restorative, empowering, life-changing experience.
+      </span>
+    </p>
+    <div class="hero-btns">
+      <a href="#about" class="btn-primary">
+        <span class="he-text">גלו את מסענו</span>
+        <span class="en-text">Discover Our Journey</span>
+      </a>
+      <a href="#donate" class="btn-outline">
+        <span class="he-text">תמכו במפרשים</span>
+        <span class="en-text">Support Mifrasim</span>
+      </a>
+    </div>
+  </div>
+  <!-- Wave -->
+  <svg class="hero-waves" viewBox="0 0 1440 120" preserveAspectRatio="none">
+    <path d="M0,60 C360,120 1080,0 1440,60 L1440,120 L0,120 Z" fill="#F8F1DE"/>
+  </svg>
+</section>
+
+<!-- ===================== STATS BAR ===================== -->
+<section id="stats">
+  <div class="stats-grid">
+    <div class="stat-item">
+      <div class="stat-num">8,500<span>+</span></div>
+      <div class="stat-label">
+        <span class="he-text">משתתפים</span>
+        <span class="en-text">Participants</span>
+      </div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">1,000<span>+</span></div>
+      <div class="stat-label">
+        <span class="he-text">מסעות בים</span>
+        <span class="en-text">Sea Journeys</span>
+      </div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">100<span>%</span></div>
+      <div class="stat-label">
+        <span class="he-text">ימליצו לאחרים</span>
+        <span class="en-text">Would Recommend</span>
+      </div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">7<span>+</span></div>
+      <div class="stat-label">
+        <span class="he-text">שנות פעילות</span>
+        <span class="en-text">Years of Activity</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ABOUT ===================== -->
+<section id="about">
+  <div class="section-container">
+    <div class="about-grid">
+      <div class="about-text fade-in">
+        <div class="section-label">
+          <span class="he-text">אודות מפרשים</span>
+          <span class="en-text">About Mifrasim</span>
+        </div>
+        <h2 class="section-title">
+          <span class="he-text">בחרנו בים כמרחב ריפוי</span>
+          <span class="en-text">We Chose the Sea as a Space for Healing</span>
+        </h2>
+        <p class="section-intro">
+          <span class="he-text">
+            תתומע "מפרשים" נולדה בשנת 2018 מאהבה לים ומאמונה בכוחו לרפא וללחולל שינוי. אנשי טיפול ואנשי ים התחברו יחד כדי ליצור מסע קבוצתי בלב הים.
+          </span>
+          <span class="en-text">
+            Mifrasim was founded in 2018 out of a deep love for the sea and a belief in its power to heal and transform. Dedicated therapists and experienced sailors came together to create a shared journey at sea.
+          </span>
+        </p>
+        <p class="section-intro">
+          <span class="he-text">
+            המסע הימי הטיפולי מאפשר לאנשים המתמודדים עם אתגרי חיים מגוונים לעבור תהליך של ריפוי וצמיחה. העבודה הקבוצתית, ההתמודדות עם אתגרי הים והשיח הרגשי הפתוח מאפשרים למשתתפים למצוא מחדש את כוחותיהם הפנימיים.
+          </span>
+          <span class="en-text">
+            Our therapeutic sailing journeys enable individuals facing diverse life challenges to embark on a process of healing and personal growth. Through teamwork, navigating sea challenges, and open emotional dialogue, participants rediscover their inner strength.
+          </span>
+        </p>
+        <div class="populations-list">
+          <span class="pop-tag he-text">תולוכש תוחפשמ</span>
+          <span class="pop-tag he-text">ידדומתמ המוארט</span>
+          <span class="pop-tag he-text">חיילים ומילואימניקים</span>
+          <span class="pop-tag he-text">רעונ בסיכון</span>
+          <span class="pop-tag he-text">בעלי צרכים מיוחדים</span>
+          <span class="pop-tag he-text">קבוצות מקוטבות</span>
+          <span class="pop-tag he-text">צוותות מקצועיים</span>
+          <span class="pop-tag en-text">Bereaved Families</span>
+          <span class="pop-tag en-text">Trauma Survivors</span>
+          <span class="pop-tag en-text">Active-duty Soldiers</span>
+          <span class="pop-tag en-text">Youth at Risk</span>
+          <span class="pop-tag en-text">Special Needs</span>
+          <span class="pop-tag en-text">Polarised Groups</span>
+          <span class="pop-tag en-text">Professional Teams</span>
+        </div>
+        <div class="about-highlight" style="margin-top:28px;">
+          <p class="he-text">
+            אנו יוצרים <strong>פלטפורמה בעלת השפעה</strong> המאפשרת מסעות משנה חיים – מהשורה הראשונה, מסירות ומאמונה עמוקה בכוח הקבוצתי של הים.
+          </p>
+          <p class="en-text">
+            We create a <strong>powerful platform</strong> for life-changing journeys — from the front row, with dedication and deep belief in the collective power of the sea.
+          </p>
+        </div>
+      </div>
+
+      <div class="about-visual fade-in">
+        <div class="about-img-container">
+          <!-- Decorative SVG sailboat -->
+          <svg class="about-sailboat-svg" viewBox="0 0 300 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Sail 1 -->
+            <path d="M150,40 L80,220 L148,220 Z" fill="rgba(248,241,222,0.25)" stroke="rgba(248,241,222,0.5)" stroke-width="1.5"/>
+            <!-- Sail 2 -->
+            <path d="M150,60 L220,200 L152,200 Z" fill="rgba(132,186,217,0.3)" stroke="rgba(132,186,217,0.6)" stroke-width="1.5"/>
+            <!-- Mast -->
+            <line x1="150" y1="30" x2="150" y2="240" stroke="rgba(248,241,222,0.7)" stroke-width="2.5"/>
+            <!-- Hull -->
+            <path d="M60,240 L240,240 L220,280 L80,280 Z" fill="rgba(248,241,222,0.2)" stroke="rgba(248,241,222,0.5)" stroke-width="2"/>
+            <!-- Keel -->
+            <path d="M150,280 L130,310 L170,310 Z" fill="rgba(132,186,217,0.3)"/>
+            <!-- Boom -->
+            <line x1="100" y1="190" x2="200" y2="210" stroke="rgba(248,241,222,0.5)" stroke-width="1.5"/>
+            <!-- Waves -->
+            <path d="M40,300 Q80,290 120,300 Q160,310 200,300 Q240,290 280,300" stroke="rgba(132,186,217,0.4)" stroke-width="2" fill="none"/>
+            <path d="M20,320 Q70,308 120,320 Q170,332 220,320 Q260,310 290,320" stroke="rgba(132,186,217,0.25)" stroke-width="1.5" fill="none"/>
+            <!-- Flag -->
+            <path d="M150,30 L150,20 L168,25 Z" fill="#F4D430"/>
+          </svg>
+        </div>
+        <div class="about-float-card">
+          <div class="big-num">97<span>%</span></div>
+          <p class="he-text">הרגישו שמקשיבים להם ותומכים בהם</p>
+          <p class="en-text">felt cared for and listened to</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== STORY ===================== -->
+<section id="story">
+  <div class="section-container">
+    <div class="section-label">
+      <span class="he-text">הסיפור שלנו</span>
+      <span class="en-text">Our Story</span>
+    </div>
+    <h2 class="section-title fade-in">
+      <span class="he-text">ראינו בעינינו את הכוח המרפא של הים</span>
+      <span class="en-text">We Witnessed the Healing Power of the Sea</span>
+    </h2>
+    <p class="section-intro fade-in">
+      <span class="he-text">
+        לאורך שנות עבודתנו בים, גילינו שוב ושוב כיצד הים מצליח לגעת בנפש וליצור שינוי עמוק. ההכרה בכוחם המרפא של המסעות הקבוצתיים ועוצמתו הנרפאת של הים לנפגעי חיים עוררה בנו רצון עז להביא את המסעות הללו לאוכלוסיות נוספות.
+      </span>
+      <span class="en-text">
+        Throughout years of work at sea, we witnessed time and again how the sea can touch the soul and create deep change. That understanding sparked a powerful wish to bring these journeys to people coping with trauma, grief, and life's most difficult challenges.
+      </span>
+    </p>
+
+    <div class="story-grid">
+      <div class="story-card fade-in">
+        <div class="story-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L15 9H22L17 14L19 21L12 17L5 21L7 14L2 9H9Z" fill="#F4D430" opacity="0.8"/>
+          </svg>
+        </div>
+        <h3 class="he-text">ייסוד והיסטוריה</h3>
+        <h3 class="en-text">Our Founding</h3>
+        <p class="he-text">
+          מפרשים נוסדה בשנת 2018 על ידי חובב, איש טיפול, ושלושה אנשי ים מנוסים – בעלי חזון משותף לשינוי חברתי דרך הים. מאז עלו על הסיפון מעל 8,500 משתתפים ומשתתפות.
+        </p>
+        <p class="en-text">
+          Mifrasim was founded in 2018 by a therapist and three experienced sailors, united by a shared vision of social change through the sea. Since then, more than 8,500 participants have boarded our boats.
+        </p>
+      </div>
+
+      <div class="story-card fade-in">
+        <div class="story-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="10" stroke="#F4D430" stroke-width="1.5"/>
+            <path d="M12 7V12L15 15" stroke="#F4D430" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3 class="he-text">המסע הכפול</h3>
+        <h3 class="en-text">The Dual Journey</h3>
+        <p class="he-text">
+          המשתתפים יוצאים למסע כפול: ימי ורגשי. מסע ימי של למידה, אתגר וצוות, ומסע רגשי עמוק בהובלת מטפל/ת מוסמך/ת – שניהם מתנהלים מאותה נקודת עגינה בנמל הרצלייה.
+        </p>
+        <p class="en-text">
+          Participants set out on a dual journey: two paths that begin at the same dock in Herzliya Marina. The sailing journey — hands-on and challenging — interweaves with an emotional journey guided by a licensed therapist.
+        </p>
+      </div>
+
+      <div class="story-card fade-in">
+        <div class="story-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M17 21V19C17 17.3 15.7 16 14 16H10C8.3 16 7 17.3 7 19V21" stroke="#F4D430" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="12" cy="10" r="3" stroke="#F4D430" stroke-width="1.5"/>
+            <path d="M23 21V19C23 17.5 22 16.3 20.7 16M16 3.1C17.3 3.5 18.2 4.7 18.2 6.1C18.2 7.5 17.3 8.7 16 9.1" stroke="#F4D430" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3 class="he-text">הצוות שלנו</h3>
+        <h3 class="en-text">Our Team</h3>
+        <p class="he-text">
+          עובדים ומתנדבים של מפרשים חולקים את האמונה בכוחו הייחודי של המסע הימי הקבוצתי. אנו גאים במיוחד בקהילת המתנדבים הגדולה שלנו – כ-50 גברים ונשים מסורים.
+        </p>
+        <p class="en-text">
+          Our staff and volunteers share a deep belief in the unique power of the collective journey at sea. We are particularly proud of our vibrant community of around 50 dedicated volunteer crew members.
+        </p>
+      </div>
+
+      <div class="story-card fade-in">
+        <div class="story-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z" stroke="#F4D430" stroke-width="1.5"/>
+            <path d="M7 12L10 15L17 8" stroke="#F4D430" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3 class="he-text">מדידה ושיפור מתמיד</h3>
+        <h3 class="en-text">Ongoing Measurement</h3>
+        <p class="he-text">
+          פעילות מפרשים מלווה במערך מדידה והערכה שוטפת בהובלת ד"ר חגית כהן וולף, המיועד לקידום ושיפור הפעילות ולמדידת האפקטיביות שלה.
+        </p>
+        <p class="en-text">
+          All Mifrasim programs are accompanied by continuous professional evaluation led by Dr. Hagit Cohen Wolf, designed to improve programs and rigorously measure their effectiveness.
+        </p>
+      </div>
+    </div>
+
+    <div class="story-quote-block fade-in">
+      <blockquote class="he-text">
+        "כאן לא הרגשתי כמו ב'פינת ליטוף'. יש כאן הרפתקה שכולם חלק ממנה, ובתוכה גם מדברים."
+      </blockquote>
+      <blockquote class="en-text">
+        "Here I didn't feel like I was in a 'comfort corner.' There's an adventure here that everyone is part of – and within it, we also talk."
+      </blockquote>
+      <cite>
+        <span class="he-text">אבא שכול, משתתף בתוכנית</span>
+        <span class="en-text">Bereaved father, program participant</span>
+      </cite>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SAILING JOURNEY ===================== -->
+<section id="journey">
+  <div class="section-container">
+    <div class="journey-header">
+      <div class="section-label">
+        <span class="he-text">מסע הגלישה</span>
+        <span class="en-text">The Sailing Journey</span>
+      </div>
+      <h2 class="section-title fade-in">
+        <span class="he-text">כיצד עובד התהליך</span>
+        <span class="en-text">How the Process Works</span>
+      </h2>
+      <p class="section-intro fade-in">
+        <span class="he-text">
+          מסע הגלישה עם מפרשים הוא הזדמנות ייחודית לצאת ממרחב מוכר ולהיכנס לסביבה שבה הים עצמו הופך לשותף לצמיחה רגשית עמוקה.
+        </span>
+        <span class="en-text">
+          A sailing journey with Mifrasim is a unique chance to step into a different kind of space, away from routine — one where the sea itself becomes a partner for deep emotional growth.
+        </span>
+      </p>
+    </div>
+
+    <div style="max-width:700px; margin:0 auto;">
+      <div class="process-steps">
+
+        <div class="process-step fade-in">
+          <div class="step-num">01</div>
+          <div class="step-body">
+            <h3 class="he-text">פרופיילינג – הכרה ומיפוי</h3>
+            <h3 class="en-text">Profiling – Getting to Know the Group</h3>
+            <p class="he-text">אנחנו מכירים את האנשים ולומדים את הצרכים על מנת להתאים את הפעילות בצורה הטובה ביותר. בעבודה משותפת אנחנו בונים תכנית מדויקת המותאמת לצרכי הקבוצה ולמטרותיה.</p>
+            <p class="en-text">We begin by getting to know the individual participants and understanding their needs. Together, we design a program that fits the group's unique goals and dynamics.</p>
+          </div>
+        </div>
+
+        <div class="process-step fade-in">
+          <div class="step-num">02</div>
+          <div class="step-body">
+            <h3 class="he-text">הכנה</h3>
+            <h3 class="en-text">Preparation</h3>
+            <p class="he-text">אנחנו מקפידים על התאמת הצוות המקצועי הנכון לכל קבוצה ומקיימים מפגש היכרות מקדים עם הניפסה כדי שהמשתתפים ירגישו ביטחון לקראת המסע הימי.</p>
+            <p class="en-text">We carefully match each group with the right team and hold an introductory sail so participants can meet their therapist and crew, ensuring they come aboard with confidence and clarity.</p>
+          </div>
+        </div>
+
+        <div class="process-step fade-in">
+          <div class="step-num">03</div>
+          <div class="step-body">
+            <h3 class="he-text">יוצאים לים</h3>
+            <h3 class="en-text">Setting Sail</h3>
+            <p class="he-text">בהגלפות הראשונות השדגש הוא על התרחבות אזור הנוחות והסתגלות הדרגתית לסביבה החדשה. המשתתפים לומדים את יסודות ההפלגה ומפעילים את כלי הטיש כצוות. ככל שהמפגשים מתקדמים, מתעמק התהליך הרגשי.</p>
+            <p class="en-text">The initial sailing sessions focus on expanding comfort zones and gradually adjusting to the unfamiliar environment. Participants learn seamanship, operate the boat as a team, and discover their own role within the collective.</p>
+          </div>
+        </div>
+
+        <div class="process-step fade-in">
+          <div class="step-num">04</div>
+          <div class="step-body">
+            <h3 class="he-text">לילה בים – אירוע שיא</h3>
+            <h3 class="en-text">A Night at Sea – The Highlight</h3>
+            <p class="he-text">המסע הלילי הממושך הוא אחד מרגעי השיא של התוכנית. למשך 24 שעות חיה הקבוצה יחד על הסירה – מכינים אוכל, מחלקים משמרות, ולומדים להסתדר בתנאים משתנים. כשהחשיכה יורדת ומתעורר עמוד השחר – נוצרת חוויה מטאפורית מרוממת של התחדשות.</p>
+            <p class="en-text">For 24 hours, the group lives together onboard, cooking meals, taking shifts, and learning to adapt. As night falls and silence deepens, the dawn rises — an uplifting, metaphorical experience of renewal.</p>
+          </div>
+        </div>
+
+        <div class="process-step fade-in">
+          <div class="step-num">05</div>
+          <div class="step-body">
+            <h3 class="he-text">חזרה לחוף – עיבוד וסיום</h3>
+            <h3 class="en-text">Closure and Reflection</h3>
+            <p class="he-text">בסיום התהליך, המשתתפים מוזמנים לעצור, להביט אחורה ולתת מילים למה שעברו. הקשר שנוצר בין חברי הקבוצה ותחושת השייכות ממשיכים איתם גם לאחר הסיום. עבור רבים, זוהי לא סוף הדרך, אלא התחלה חדשה.</p>
+            <p class="en-text">At the end of the program, participants pause to reflect on their journey, recognizing the tools and confidence they've gained. The deep bonds formed on board often remain long after returning to daily life. For many, this is not the end of a journey, but the beginning of a new one.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Programs -->
+    <div style="margin-top:70px;">
+      <h3 class="section-title" style="text-align:center; font-size:1.6rem; margin-bottom:8px;">
+        <span class="he-text">התוכניות שלנו</span>
+        <span class="en-text">Our Programs</span>
+      </h3>
+      <p style="text-align:center; color:#666; margin-bottom:32px; font-size:0.95rem;">
+        <span class="he-text">מסע הגלישה הוא תהליך קבוצתי, אקולוגי-מבוסס-מקום, שניתן להתאים אותו לקבוצות שונות ולצרכים משתנים.</span>
+        <span class="en-text">The sailing journey is a group-based process that can be tailored to different populations and changing needs.</span>
+      </p>
+      <div class="programs-grid">
+        <div class="program-card fade-in">
+          <div class="program-icon">📅</div>
+          <h3>
+            <span class="he-text">תכנית שנתית</span>
+            <span class="en-text">Annual Program</span>
+          </h3>
+          <p>
+            <span class="he-text">תכנית עמוקה הנמשכת שנה שלמה, כוללת מפגשים קבועים וחוויות מיוחדות לאורך כל הדרך.</span>
+            <span class="en-text">A deep annual program with regular sessions and special experiences throughout the year.</span>
+          </p>
+        </div>
+        <div class="program-card fade-in">
+          <div class="program-icon">⚓</div>
+          <h3>
+            <span class="he-text">תכנית חצי-שנתית</span>
+            <span class="en-text">Six-Month Program</span>
+          </h3>
+          <p>
+            <span class="he-text">תכנית מרוכזת לחצי שנה, לקבוצות הזקוקות לתהליך משמעותי במסגרת זמן מוגדרת.</span>
+            <span class="en-text">An intensive six-month program for groups needing a meaningful process within a defined timeframe.</span>
+          </p>
+        </div>
+        <div class="program-card fade-in">
+          <div class="program-icon">🌊</div>
+          <h3>
+            <span class="he-text">סדנה</span>
+            <span class="en-text">Workshop</span>
+          </h3>
+          <p>
+            <span class="he-text">סדנה חד-פעמית או קצרה המאפשרת מפגש ראשון עם הים כמרחב טיפולי.</span>
+            <span class="en-text">A one-time or short workshop offering a first encounter with the sea as a therapeutic space.</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PARTICIPANTS ===================== -->
+<section id="participants">
+  <div class="section-container">
+    <div class="section-label">
+      <span class="he-text">המשתתפים שלנו</span>
+      <span class="en-text">Our Participants</span>
+    </div>
+    <h2 class="section-title fade-in">
+      <span class="he-text">המסע הימי מתאים לאוכלוסיות מגוונות</span>
+      <span class="en-text">The Journey Serves Diverse Populations</span>
+    </h2>
+    <p class="section-intro fade-in">
+      <span class="he-text">
+        לאורך השנים עלו על הסיפון של מפרשים משתתפות ומשתתפים מכל הגילאים, הרקעים והזהויות. רבים מהם מעדיפים שלא לפנות לטיפול מסורתי, בין אם בגלל סטיגמה, עלות, חוסר נגישות, או פשוט כי לשבת בחדר סגור ולדבר לא מתאים להם.
+      </span>
+      <span class="en-text">
+        Over the years, people of all ages, backgrounds, and identities have boarded Mifrasim's boats. Many prefer not to turn to traditional therapy — whether because of stigma, cost, lack of access, or simply because sitting in a closed room doesn't feel right for them.
+      </span>
+    </p>
+    <div class="participants-grid">
+
+      <div class="participant-card fade-in">
+        <div class="participant-icon">🕊️</div>
+        <h3>
+          <span class="he-text">משפחות שכולות</span>
+          <span class="en-text">Bereaved Families</span>
+        </h3>
+        <p>
+          <span class="he-text">אחים ואחיות, הורים, בני ובנות זוג – כולם מוצאים זה את זה על הסיפון. ההבדלים בגיל ובנסיבות החיים מתעמעמים, ומשהו במרחב הים הפתוח מאפשר חיבור ברמה האנושית העמוקה ביותר. עד היום השלימו את המסע יותר מ-20 קבוצות שנתיות של משפחות שכולות.</span>
+          <span class="en-text">Brothers and sisters, parents, partners — all find one another on deck. Differences fade; the wide-open sea makes connection possible at the deepest human level. More than 20 annual groups of bereaved families have completed the journey with us.</span>
+        </p>
+      </div>
+
+      <div class="participant-card fade-in">
+        <div class="participant-icon">🎖️</div>
+        <h3>
+          <span class="he-text">חיילים ומילואימניקים</span>
+          <span class="en-text">Active-Duty Soldiers & Reservists</span>
+        </h3>
+        <p>
+          <span class="he-text">עוד לפני מלחמת ה-7 באוקטובר, מסע הגלישה של מפרשים שימש קרקע פורייה לעיבוד חוויות קרב של צוותי קרב ב-צה"ל. "לא באתי לדבר, באתי לגלוש" – עבורנו, אמירה כזו של חייל היא הזמנה. 95% המליצו לאחרים להשתתף בתוכנית.</span>
+          <span class="en-text">Even before October 7th, Mifrasim's sailing programs served as fertile ground for IDF combat units to process their experiences. "I didn't come to talk, I came to sail" — for us, that is an invitation. 95% would recommend the experience to others.</span>
+        </p>
+      </div>
+
+      <div class="participant-card fade-in">
+        <div class="participant-icon">🌱</div>
+        <h3>
+          <span class="he-text">מתמודדי טראומה</span>
+          <span class="en-text">Trauma Survivors</span>
+        </h3>
+        <p>
+          <span class="he-text">בין אם מדובר בניצולי פיגועים, תושבי הדרום ועוטף עזה, משפחות חטופים, ניצולות תקיפה מינית, או מתמודדי טראומה אזרחית – על הסיפון הם מוצאים מרחב פתוח המציע ביטחון, שקט ונקודת מבט חדשה.</span>
+          <span class="en-text">Whether survivors of terror, residents of southern Israel, families of hostages, sexual assault survivors, or those coping with civilian trauma — on deck they find an open space offering safety, stillness, and a new perspective.</span>
+        </p>
+      </div>
+
+      <div class="participant-card fade-in">
+        <div class="participant-icon">⚡</div>
+        <h3>
+          <span class="he-text">נוער</span>
+          <span class="en-text">Youth at Risk</span>
+        </h3>
+        <p>
+          <span class="he-text">תכניות הנוער של מפרשים מותאמות לאוכלוסיות שונות: כפרי נוער, תכניות פנימייה ובתי ספר לנוער בסיכון. 84% מהצוותות המלוות דיווחו על שינוי לטובה בתפקוד ובמסוגלות המשתתפים.</span>
+          <span class="en-text">Mifrasim's youth programs cater to youth villages, residential programs, and boarding schools. 84% of accompanying teams reported positive changes in functioning and sense of capability among participants.</span>
+        </p>
+      </div>
+
+      <div class="participant-card fade-in">
+        <div class="participant-icon">♿</div>
+        <h3>
+          <span class="he-text">בעלי צרכים מיוחדים</span>
+          <span class="en-text">Individuals with Special Needs</span>
+        </h3>
+        <p>
+          <span class="he-text">ההפלגה הקבוצתית יוצרת מרחב בטוח ומבוקר המאפשר יציאה מאזור הנוחות וכזיהוי עצמי עם קבוצה פועלת למען מטרה משותפת.</span>
+          <span class="en-text">Group sailing creates a safe, structured space enabling participants to step outside their comfort zones and find their place within a group working toward a shared goal.</span>
+        </p>
+      </div>
+
+      <div class="participant-card fade-in">
+        <div class="participant-icon">🤝</div>
+        <h3>
+          <span class="he-text">קבוצות מקוטבות וצוותות מקצועיים</span>
+          <span class="en-text">Polarised Groups & Professional Teams</span>
+        </h3>
+        <p>
+          <span class="he-text">ניהול ספינה יחד מחייב תקשורת, שיתוף פעולה וגמישות – בדיוק כמו בניהול צוות. חוויית השייט המשותפת יוצרת הזדמנות ייחודית לחיזוק קשרי אמון ועבודת צוות.</span>
+          <span class="en-text">Sailing together demands communication, cooperation, and flexibility — just like managing a team. The shared sailing experience creates a unique opportunity to build trust and strengthen teamwork.</span>
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================== BOATS ===================== -->
+<section id="boats">
+  <div class="section-container">
+    <div class="section-label">
+      <span class="he-text">הסירות שלנו</span>
+      <span class="en-text">Our Boats</span>
+    </div>
+    <h2 class="section-title fade-in">
+      <span class="he-text">הניפסה היא הרבה יותר מכלי שייט</span>
+      <span class="en-text">A Boat is Far More Than a Vessel</span>
+    </h2>
+    <p class="section-intro fade-in">
+      <span class="he-text">
+        בכל תרבות ימית, הניפסה היא שותפה, מחסה, בית צף שמגן עליך גם כשהים סוער. כך גם במפרשים: ניפסותינו הן מקומם הבטוח של המשתתפות והמשתתפים – מרחב חובק ומרשה, רחוק מהשגרה וקרוב אל הלב.
+      </span>
+      <span class="en-text">
+        In every maritime culture, a boat is a partner, a shelter, a floating home that protects even in stormy seas. So it is with Mifrasim: Our boats provide a safe haven for participants — a place that holds them, far from routine and close to the heart.
+      </span>
+    </p>
+
+    <div class="boats-grid">
+      <div class="boat-card fade-in">
+        <div class="boat-card-header">
+          <div class="boat-badge">
+            <span class="he-text">הניפסה הראשונה</span>
+            <span class="en-text">First Social Boat</span>
+          </div>
+          <div class="boat-name">ימרד</div>
+          <div class="boat-type">
+            <span class="he-text">Challenge 67 | הסירה הטיפולית-חברתית הראשונה בישראל</span>
+            <span class="en-text">Challenge 67 | Israel's First Social/Therapeutic Sailing Boat</span>
+          </div>
+        </div>
+        <div class="boat-body">
+          <p class="he-text">
+            "ימרד" היא ניפסת Challenge 67, יחידה מסוגה בישראל. היא נבנתה כספינת אימונים חזקה, מהירה ובטוחה לגלישות מסביב לעולם. לאחר שנות שירות עם אקדמיות ימיות באירופה, הגיעה לישראל לפתוח דף חדש בעשייה טיפולית-חברתית.
+          </p>
+          <p class="en-text">
+            S/V Yamreed is a Challenge 67 yacht — one of its kind in Israel, originally built as a strong, swift training vessel for around-the-world sailing. After years serving maritime academies in Europe, she came to Israel to begin a new chapter in therapeutic-social sailing.
+          </p>
+          <div class="boat-specs">
+            <div class="boat-spec">
+              <div class="val">67'</div>
+              <div class="lbl"><span class="he-text">אורך</span><span class="en-text">Length</span></div>
+            </div>
+            <div class="boat-spec">
+              <div class="val">50t</div>
+              <div class="lbl"><span class="he-text">משקל</span><span class="en-text">Weight</span></div>
+            </div>
+            <div class="boat-spec">
+              <div class="val">15</div>
+              <div class="lbl"><span class="he-text">משתתפים</span><span class="en-text">Participants</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="boat-card fade-in">
+        <div class="boat-card-header">
+          <div class="boat-badge">
+            <span class="he-text">חדשה · 2025</span>
+            <span class="en-text">New · 2025</span>
+          </div>
+          <div class="boat-name">Love of Life</div>
+          <div class="boat-type">
+            <span class="he-text">Oceanic 54 | עוגנת בחיפה</span>
+            <span class="en-text">Oceanic 54 | Based in Haifa</span>
+          </div>
+        </div>
+        <div class="boat-body">
+          <p class="he-text">
+            "Love of Life" היא הניפסה החדשה של מפרשים מדגם Oceanic 54, שהצטרפה לצי התתומע באפריל 2025. שמה מבטא את ערכי מפרשים – האמונה ביכולת האדם לצמוח בתוך משברים ולחזור ולאהוב את החיים. היא עוגנת בחיפה ופותחת שער למשתתפים מצפון הארץ.
+          </p>
+          <p class="en-text">
+            S/V Love of Life is an Oceanic 54 — the newest vessel in the Mifrasim fleet, joining us in April 2025 and based in Haifa. Her name reflects our core belief: the human ability to grow despite hardship and to learn, once again, to love life. She opens the door for participants from northern Israel.
+          </p>
+          <div class="boat-specs">
+            <div class="boat-spec">
+              <div class="val">54'</div>
+              <div class="lbl"><span class="he-text">אורך</span><span class="en-text">Length</span></div>
+            </div>
+            <div class="boat-spec">
+              <div class="val">2025</div>
+              <div class="lbl"><span class="he-text">הצטרפה</span><span class="en-text">Joined</span></div>
+            </div>
+            <div class="boat-spec">
+              <div class="val">12</div>
+              <div class="lbl"><span class="he-text">משתתפים</span><span class="en-text">Participants</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== IMPACT ===================== -->
+<section id="impact">
+  <div class="section-container">
+    <div class="section-label">
+      <span class="he-text">מדידת השפעה</span>
+      <span class="en-text">Measuring Impact</span>
+    </div>
+    <h2 class="section-title fade-in">
+      <span class="he-text">מדידים את ההשפעה של המסע</span>
+      <span class="en-text">Measuring the Impact of the Journey</span>
+    </h2>
+    <p class="section-intro fade-in">
+      <span class="he-text">
+        פעילות מפרשים מלווה בתהליך שוטף של הערכה מקצועית ועצמאית. המערכת מיועדת הן לקידום ושיפור התוכניות והן למדידת אפקטיביותן.
+      </span>
+      <span class="en-text">
+        All Mifrasim programs are accompanied by a continuous process of professional, independent evaluation — designed both to improve programs and to rigorously measure their effectiveness.
+      </span>
+    </p>
+
+    <div class="impact-stats">
+      <div class="impact-stat fade-in">
+        <div class="pct">97<span>%</span></div>
+        <p>
+          <span class="he-text">הרגישו שמקשיבים להם, תומכים בהם ושהסיפור שלהם חשוב</span>
+          <span class="en-text">felt cared for, supported, and that their story mattered</span>
+        </p>
+      </div>
+      <div class="impact-stat fade-in">
+        <div class="pct">95<span>%</span></div>
+        <p>
+          <span class="he-text">הצליחו לבצע משימות שלא האמינו שיוכלו</span>
+          <span class="en-text">accomplished tasks they never thought they could achieve</span>
+        </p>
+      </div>
+      <div class="impact-stat fade-in">
+        <div class="pct">95<span>%</span></div>
+        <p>
+          <span class="he-text">חשו תחושה אמיתית של שייכות לקבוצה</span>
+          <span class="en-text">felt a genuine sense of belonging to the group</span>
+        </p>
+      </div>
+      <div class="impact-stat fade-in">
+        <div class="pct">100<span>%</span></div>
+        <p>
+          <span class="he-text">מהמשתתפים בתכניות השנתיות ימליצו לאחרים</span>
+          <span class="en-text">of annual program participants would recommend to others</span>
+        </p>
+      </div>
+    </div>
+
+    <h3 style="text-align:center; font-size:1.3rem; color:var(--primary); margin-bottom:28px;" class="fade-in">
+      <span class="he-text">קולות מהסיפון</span>
+      <span class="en-text">Voices from the Deck</span>
+    </h3>
+    <div class="testimonials">
+      <div class="testimonial-card fade-in">
+        <blockquote>
+          <span class="he-text">"כאן לא הרגשתי כמו ב'פינת ליטוף'. כאן יש הרפתקה שכולם חלק ממנה, ובתוכה גם מדברים."</span>
+          <span class="en-text">"Here I didn't feel like I was in a comfort corner. There is an adventure that everyone is part of, and within it, we also talk."</span>
+        </blockquote>
+        <cite>
+          <span class="he-text">אבא שכול, משתתף בתוכנית</span>
+          <span class="en-text">Bereaved father, program participant</span>
+        </cite>
+      </div>
+      <div class="testimonial-card fade-in">
+        <blockquote>
+          <span class="he-text">"הרגע שבו הבנתי שכל מי שנמצא על הסירה, נמצא על אותה סירה מילולית. כולם מתמודדים עם משהו ומבינים ללב."</span>
+          <span class="en-text">"The moment I understood that everyone on the boat is literally on the same boat. Everyone is coping with something and truly understands each other."</span>
+        </blockquote>
+        <cite>
+          <span class="he-text">חייל, משתתף בתוכנית</span>
+          <span class="en-text">Soldier, program participant</span>
+        </cite>
+      </div>
+      <div class="testimonial-card fade-in">
+        <blockquote>
+          <span class="he-text">"הרגע שבו הבנתי את משמעות הרעיון והטיפול שלא קיבלתי מעולם ולא חשבתי שיש."</span>
+          <span class="en-text">"The moment I understood the meaning of an idea and the kind of therapy I had never received and never thought existed."</span>
+        </blockquote>
+        <cite>
+          <span class="he-text">משתתפת בתוכנית</span>
+          <span class="en-text">Program participant</span>
+        </cite>
+      </div>
+      <div class="testimonial-card fade-in">
+        <blockquote>
+          <span class="he-text">"היום הוא יום הולדת של בני שנהרג ב-7/10. בסוף החלטתי לקחת בקבוק יין ולהגיע לכאן לחגוג לו יום הולדת."</span>
+          <span class="en-text">"Today is my son's birthday. He was killed on October 7th. I finally decided to take a bottle of wine and come here to celebrate his birthday."</span>
+        </blockquote>
+        <cite>
+          <span class="he-text">אמא שכולה, משתתפת בתוכנית</span>
+          <span class="en-text">Bereaved mother, program participant</span>
+        </cite>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PARTNERS ===================== -->
+<section id="partners">
+  <div class="section-container">
+    <div class="section-label">
+      <span class="he-text">השותפים שלנו</span>
+      <span class="en-text">Our Partners</span>
+    </div>
+    <h2 class="section-title fade-in">
+      <span class="he-text">מפרשים לשינוי בזכות שותפינו</span>
+      <span class="en-text">Sailing for Change Together with Our Partners</span>
+    </h2>
+    <p class="partners-text fade-in">
+      <span class="he-text">לקוחותינו, תורמינו ושותפינו הם חלק בלתי נפרד מהמשימה של מפרשים לטפח ריפוי והתאוששות בחברה הישראלית.</span>
+      <span class="en-text">Our customers, donors, and partners are an inseparable part of Mifrasim's mission to foster healing and recovery across Israeli society.</span>
+    </p>
+    <div class="partners-logos fade-in">
+      <div class="partner-logo">אזריאלי</div>
+      <div class="partner-logo">AKIM</div>
+      <div class="partner-logo">MyHeritage</div>
+      <div class="partner-logo">Cedrus</div>
+      <div class="partner-logo">final</div>
+      <div class="partner-logo">Pitango</div>
+      <div class="partner-logo">RATIO</div>
+      <div class="partner-logo">SSI</div>
+      <div class="partner-logo">בנק לאומי</div>
+      <div class="partner-logo">H2PRO</div>
+      <div class="partner-logo">Synamedia</div>
+      <div class="partner-logo">יד לבנים</div>
+      <div class="partner-logo">הלשכה לעסקים</div>
+      <div class="partner-logo">ארגון נפגעי פעולות האיבה</div>
+      <div class="partner-logo">מרכז אלה</div>
+      <div class="partner-logo">צלמון גרנד</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== DONATE ===================== -->
+<section id="donate">
+  <div class="section-container">
+    <div class="section-label">
+      <span class="he-text">תרמו</span>
+      <span class="en-text">Donate</span>
+    </div>
+    <h2 class="section-title fade-in">
+      <span class="he-text">תרמו למפרשים</span>
+      <span class="en-text">Donate to Mifrasim</span>
+    </h2>
+    <p class="section-intro fade-in">
+      <span class="he-text">
+        כשאתם תורמים למפרשים, אתם מחזקים קהילות המתמודדות עם אובדן, טראומה ואתגרי חיים – וכך מחזקים את הנסוחה הרגשי של החברה הישראלית ואת יכולת הריפוי וההתאוששות שלה לטווח הארוך.
+      </span>
+      <span class="en-text">
+        When you donate to Mifrasim, you empower communities coping with loss, trauma, and life's challenges — and in doing so, you strengthen the emotional resilience of Israeli society and its long-term capacity for healing and recovery.
+      </span>
+    </p>
+
+    <div class="donate-cards">
+      <div class="donate-card fade-in">
+        <div class="amount">₪250</div>
+        <p>
+          <span class="he-text">מממן מפגש אחד עבור משתתף אחד במסע הריפוי</span>
+          <span class="en-text">Funds one session for one participant in a healing journey</span>
+        </p>
+      </div>
+      <div class="donate-card fade-in">
+        <div class="amount">₪1,000</div>
+        <p>
+          <span class="he-text">מאפשר למשפחה שכולה אחת להשתתף בתכנית שלמה</span>
+          <span class="en-text">Enables one bereaved family to participate in a full program</span>
+        </p>
+      </div>
+      <div class="donate-card fade-in">
+        <div class="amount">₪5,000</div>
+        <p>
+          <span class="he-text">מממן הפלגה מלאה עבור קבוצה של צעירים בסיכון</span>
+          <span class="en-text">Funds a full sail for a group of at-risk youth</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="donate-cta fade-in">
+      <a href="mailto:info@mifrasim.org.il" class="btn-primary">
+        <span class="he-text">לתרומה עכשיו</span>
+        <span class="en-text">Donate Now</span>
+      </a>
+    </div>
+
+    <div class="donate-info fade-in">
+      <div class="donate-badge">
+        <span>✓</span>
+        <span class="he-text">עמותה מאושרת לצורכי מס – סעיף 46</span>
+        <span class="en-text">Tax-exempt non-profit – Section 46</span>
+      </div>
+      <div class="donate-badge">
+        <span>✓</span>
+        <span class="he-text">מוכרת לניכוי מס בארה"ב ובבריטניה</span>
+        <span class="en-text">Tax deductible in US & UK</span>
+      </div>
+      <div class="donate-badge">
+        <span>✓</span>
+        <span class="he-text">ניהול תקין מאושר</span>
+        <span class="en-text">Certified proper management</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== BOARD ===================== -->
+<section id="board">
+  <div class="section-container">
+    <div class="section-label" style="text-align:center;">
+      <span class="he-text">ועד מנהל</span>
+      <span class="en-text">Board of Directors</span>
+    </div>
+    <h2 class="section-title fade-in" style="text-align:center;">
+      <span class="he-text">ועד המנהל של מפרשים</span>
+      <span class="en-text">Mifrasim Board of Directors</span>
+    </h2>
+    <p class="section-intro fade-in" style="text-align:center; margin:0 auto 40px;">
+      <span class="he-text">מפרשים מובלת על ידי ועד מנהל בראשות ד"ר עהוד נצר. הוועד מתכנס מדי חודש ומנחה את התתומע במשימתה ליצירת שינוי חברתי.</span>
+      <span class="en-text">Mifrasim is led by a Board of Directors, chaired by Dr. Ehud Netzer. The Board meets monthly and guides the organization in its mission to foment social change.</span>
+    </p>
+    <div class="board-grid">
+      <div class="board-member fade-in">
+        <div class="board-avatar">ע"נ</div>
+        <h3>
+          <span class="he-text">ד"ר עהוד נצר</span>
+          <span class="en-text">Dr. Ehud Netzer</span>
+        </h3>
+        <p>
+          <span class="he-text">יו"ר</span>
+          <span class="en-text">Chairman</span>
+        </p>
+      </div>
+      <div class="board-member fade-in">
+        <div class="board-avatar">ד"ס</div>
+        <h3>
+          <span class="he-text">דונה סלבמון</span>
+          <span class="en-text">Donna Salemon</span>
+        </h3>
+        <p>
+          <span class="he-text">חבר ועד</span>
+          <span class="en-text">Board Member</span>
+        </p>
+      </div>
+      <div class="board-member fade-in">
+        <div class="board-avatar">א"ל</div>
+        <h3>
+          <span class="he-text">אסתר לוי</span>
+          <span class="en-text">Esther Levy</span>
+        </h3>
+        <p>
+          <span class="he-text">חבר ועד</span>
+          <span class="en-text">Board Member</span>
+        </p>
+      </div>
+      <div class="board-member fade-in">
+        <div class="board-avatar">מ"כ</div>
+        <h3>
+          <span class="he-text">מוסי כהן</span>
+          <span class="en-text">Mosy Cohen</span>
+        </h3>
+        <p>
+          <span class="he-text">חבר ועד</span>
+          <span class="en-text">Board Member</span>
+        </p>
+      </div>
+      <div class="board-member fade-in">
+        <div class="board-avatar">נ"ל</div>
+        <h3>
+          <span class="he-text">নন לוי</span>
+          <span class="en-text">Nonon Levy</span>
+        </h3>
+        <p>
+          <span class="he-text">חבר ועד & מתנדב</span>
+          <span class="en-text">Board Member & Volunteer</span>
+        </p>
+      </div>
+      <div class="board-member fade-in">
+        <div class="board-avatar">א"י</div>
+        <h3>
+          <span class="he-text">אנסל יאסן</span>
+          <span class="en-text">Agnet Yasen</span>
+        </h3>
+        <p>
+          <span class="he-text">חבר ועד</span>
+          <span class="en-text">Board Member</span>
+        </p>
+      </div>
+      <div class="board-member fade-in">
+        <div class="board-avatar">ע"ג</div>
+        <h3>
+          <span class="he-text">עומר גרנד</span>
+          <span class="en-text">Omer Grand</span>
+        </h3>
+        <p>
+          <span class="he-text">חבר ועד</span>
+          <span class="en-text">Board Member</span>
+        </p>
+      </div>
+      <div class="board-member fade-in">
+        <div class="board-avatar">א"ג</div>
+        <h3>
+          <span class="he-text">אידי גודיק</span>
+          <span class="en-text">Idan Gudik</span>
+        </h3>
+        <p>
+          <span class="he-text">חבר ועד מתנדב</span>
+          <span class="en-text">Volunteer Board Member</span>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== NEWSLETTER ===================== -->
+<section id="newsletter">
+  <h2 class="fade-in">
+    <span class="he-text">הישארו בקשר</span>
+    <span class="en-text">Stay in Touch</span>
+  </h2>
+  <p class="fade-in">
+    <span class="he-text">הצטרפו לניוזלטר שלנו לעדכונים</span>
+    <span class="en-text">Join our newsletter for updates</span>
+  </p>
+  <form class="newsletter-form fade-in" onsubmit="return false;">
+    <input type="text" placeholder="שם מלא / Full name">
+    <input type="email" placeholder="כתובת אימייל / Email">
+    <button type="submit">
+      <span class="he-text">הרשמה</span>
+      <span class="en-text">Sign Up</span>
+    </button>
+  </form>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo" style="margin-bottom:14px; display:inline-flex;">
+        <svg class="compass-logo" viewBox="0 0 44 44" fill="none" width="40" height="40">
+          <circle cx="22" cy="22" r="20" fill="#0C415C" stroke="#84BAD9" stroke-width="1.5"/>
+          <polygon points="22,4 25,19 22,22 19,19" fill="#84BAD9"/>
+          <polygon points="22,40 19,25 22,22 25,25" fill="#84BAD9" opacity="0.5"/>
+          <polygon points="4,22 19,19 22,22 19,25" fill="#84BAD9" opacity="0.5"/>
+          <polygon points="40,22 25,25 22,22 25,19" fill="#84BAD9"/>
+          <circle cx="22" cy="22" r="4" fill="#F4D430"/>
+        </svg>
+        <div style="margin-right:10px; margin-left:10px;">
+          <div class="nav-logo-text">
+            <span class="he-text">מפרשים</span>
+            <span class="en-text">MIFRASIM</span>
+          </div>
+          <span class="nav-logo-sub">
+            <span class="he-text">שייט לשינוי</span>
+            <span class="en-text">SAILING FOR CHANGE</span>
+          </span>
+        </div>
+      </a>
+      <div class="footer-contact-line">
+        <span>📧</span>
+        <span>info@mifrasim.org.il</span>
+      </div>
+      <div class="footer-contact-line">
+        <span>📍</span>
+        <span class="he-text">נמל הרצלייה, ישראל</span>
+        <span class="en-text">Herzliya Marina, Israel</span>
+      </div>
+      <div class="footer-contact-line">
+        <span>📞</span>
+        <span>054-5969696 (רנן)</span>
+      </div>
+      <div class="footer-social">
+        <a href="#" title="Facebook">f</a>
+        <a href="#" title="Instagram">ig</a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>
+        <span class="he-text">אודות</span>
+        <span class="en-text">About</span>
+      </h4>
+      <ul>
+        <li><a href="#story">
+          <span class="he-text">הסיפור שלנו</span>
+          <span class="en-text">Our Story</span>
+        </a></li>
+        <li><a href="#story">
+          <span class="he-text">הצוות שלנו</span>
+          <span class="en-text">Our Team</span>
+        </a></li>
+        <li><a href="#board">
+          <span class="he-text">ועד מנהל</span>
+          <span class="en-text">Board of Directors</span>
+        </a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>
+        <span class="he-text">פעילות</span>
+        <span class="en-text">Programs</span>
+      </h4>
+      <ul>
+        <li><a href="#journey">
+          <span class="he-text">מסע הגלישה</span>
+          <span class="en-text">Sailing Journey</span>
+        </a></li>
+        <li><a href="#boats">
+          <span class="he-text">הניפסות שלנו</span>
+          <span class="en-text">Our Boats</span>
+        </a></li>
+        <li><a href="#participants">
+          <span class="he-text">המשתתפים</span>
+          <span class="en-text">Our Participants</span>
+        </a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>
+        <span class="he-text">מידע נוסף</span>
+        <span class="en-text">More</span>
+      </h4>
+      <ul>
+        <li><a href="#impact">
+          <span class="he-text">השפעה</span>
+          <span class="en-text">Impact</span>
+        </a></li>
+        <li><a href="#partners">
+          <span class="he-text">שותפים</span>
+          <span class="en-text">Partners</span>
+        </a></li>
+        <li><a href="#donate">
+          <span class="he-text">תרמו</span>
+          <span class="en-text">Donate</span>
+        </a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>
+      <span class="he-text">© 2025 עמותת מפרשים – שייט לשינוי. כל הזכויות שמורות.</span>
+      <span class="en-text">© 2025 Mifrasim Association – Sailing for Change. All rights reserved.</span>
+    </span>
+    <span>
+      <a href="#">
+        <span class="he-text">מדיניות פרטיות</span>
+        <span class="en-text">Privacy Policy</span>
+      </a>
+      &nbsp;·&nbsp;
+      <a href="#">
+        <span class="he-text">נגישות</span>
+        <span class="en-text">Accessibility</span>
+      </a>
+    </span>
+  </div>
+</footer>
+
+<!-- ===================== JAVASCRIPT ===================== -->
+<script>
+  // Language Toggle
+  function toggleLang() {
+    const body = document.body;
+    const html = document.getElementById('html-root');
+    const btn = document.getElementById('langToggle');
+    const isHe = !body.classList.contains('en');
+
+    if (isHe) {
+      body.classList.add('en');
+      html.setAttribute('lang', 'en');
+      html.setAttribute('dir', 'ltr');
+      btn.textContent = 'HE';
+    } else {
+      body.classList.remove('en');
+      html.setAttribute('lang', 'he');
+      html.setAttribute('dir', 'rtl');
+      btn.textContent = 'EN';
+    }
+  }
+
+  // Mobile menu (simple toggle)
+  function toggleMobileMenu() {
+    const links = document.querySelector('.nav-links');
+    if (links.style.display === 'flex') {
+      links.style.display = 'none';
+    } else {
+      links.style.display = 'flex';
+      links.style.flexDirection = 'column';
+      links.style.position = 'absolute';
+      links.style.top = '68px';
+      links.style.right = '0';
+      links.style.left = '0';
+      links.style.background = 'var(--primary)';
+      links.style.padding = '16px 24px 24px';
+      links.style.boxShadow = '0 8px 24px rgba(0,0,0,0.3)';
+    }
+  }
+
+  // Smooth scroll for nav links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth' });
+        // Close mobile menu
+        const links = document.querySelector('.nav-links');
+        if (window.innerWidth <= 900) links.style.display = '';
+      }
+    });
+  });
+
+  // Scroll fade-in animation
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Stagger animation for grids
+  document.querySelectorAll('.stats-grid .stat-item, .participants-grid .participant-card, .impact-stats .impact-stat').forEach((el, i) => {
+    el.style.transitionDelay = `${i * 0.1}s`;
+    el.classList.add('fade-in');
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
